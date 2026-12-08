@@ -135,8 +135,25 @@ export function clearAuthData() {
   localStorage.removeItem('userId');
   localStorage.removeItem('companyId');
   localStorage.removeItem('userData');
+  localStorage.removeItem('companyActive');
 }
 
 export function getBaseUrl(): string {
   return getBaseApiUrl();
+}
+
+// The login response stores the full payload under `userData`. Depending on
+// the API version, `companyActive` may sit at the top level or inside a
+// nested `data` object — check both.
+export function isCompanyActive(): boolean {
+  try {
+    const stored = localStorage.getItem('companyActive');
+    if (stored !== null) return stored === 'true';
+    const raw = localStorage.getItem('userData');
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    return parsed?.companyActive === true || parsed?.data?.companyActive === true;
+  } catch {
+    return false;
+  }
 }

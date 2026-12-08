@@ -116,6 +116,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem('companyId');
     localStorage.removeItem('userData');
     localStorage.removeItem('userRole');
+    localStorage.removeItem('companyActive');
     setAccessToken(null);
     setUser(null);
     setRole(null);

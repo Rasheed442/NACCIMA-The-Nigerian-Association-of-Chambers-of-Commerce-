@@ -73,6 +73,7 @@ export default function LoginScreen({ onLoginAsRole, onNavigateToRegister, onNav
       localStorage.setItem('userId', result.data.userId);
       localStorage.setItem('companyId', result.data.companyId);
       localStorage.setItem('userData', JSON.stringify(result.data));
+      localStorage.setItem('companyActive', String(result.data?.companyActive === true || result.companyActive === true));
       
       // Store user role from API response - normalize role names
       let userRole = 'exporter';

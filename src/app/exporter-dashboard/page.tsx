@@ -6,7 +6,7 @@ import AppHeader from '@/components/AppHeader';
 import LogoutModal from '@/components/LogoutModal';
 import { FaPlus } from "react-icons/fa";
 import { useRouter, useSearchParams } from 'next/navigation';
-import { apiFetch, getBaseUrl, clearAuthData } from '@/utils/api';
+import { apiFetch, getBaseUrl, clearAuthData, isCompanyActive } from '@/utils/api';
 import { FaArrowUp } from "react-icons/fa6";
 import { FileSearch } from 'lucide-react';
 import { format } from 'date-fns';
@@ -56,6 +56,7 @@ function ExporterDashboardContent() {
   const [companyProfile, setCompanyProfile] = useState<CompanyProfile | null>(null);
   const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
   const [isLoadingDashboard, setIsLoadingDashboard] = useState(true);
+  const [canCreateApplication, setCanCreateApplication] = useState(false);
 
   useEffect(() => {
     const handleOpenLogoutModal = () => setShowLogoutModal(true);
@@ -154,6 +155,7 @@ function ExporterDashboardContent() {
     const fetchTimer = setTimeout(() => {
       fetchDashboardData();
       fetchCompanyProfile();
+      setCanCreateApplication(isCompanyActive());
     }, 0);
 
     return () => clearTimeout(fetchTimer);
@@ -377,7 +379,14 @@ function ExporterDashboardContent() {
             </div>
             <div className="flex items-center justify-between my-[13px] pt-[18px]">
               <div className="text-[19px] font-medium text-[#1a2236]">Recent Applications</div>
-              <button className="inline-flex items-center gap-1 px-[14px] py-[7px] rounded text-[13px] font-semibold cursor-pointer border-none transition-all bg-[#1a4a8a] text-white hover:bg-[#153c70]" onClick={() => router.push('/new-application')}><FaPlus color="white"/> New Application</button>
+              <button
+                className="inline-flex items-center gap-1 px-[14px] py-[7px] rounded text-[13px] font-semibold cursor-pointer border-none transition-all bg-[#1a4a8a] text-white hover:bg-[#153c70] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#1a4a8a]"
+                onClick={() => { if (canCreateApplication) router.push('/new-application'); }}
+                disabled={!canCreateApplication}
+                title={canCreateApplication ? undefined : 'Your company must be activated before creating applications'}
+              >
+                <FaPlus color="white"/> New Application
+              </button>
             </div>
             <div className="overflow-x-auto mt-4 border border-gray-200 rounded">
               <table className="w-full border-collapse text-[14px]">

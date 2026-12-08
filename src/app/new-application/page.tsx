@@ -8,7 +8,7 @@ import LogoutModal from '@/components/LogoutModal';
 import SuccessModal from '@/components/SuccessModal';
 import { FiArrowRight } from "react-icons/fi";
 import { ChevronDown, Check } from "lucide-react";
-import { apiFetch, getBaseUrl } from '@/utils/api';
+import { apiFetch, getBaseUrl, isCompanyActive } from '@/utils/api';
 
 interface CertificateType {
   id: string;
@@ -328,6 +328,23 @@ function NewApplicationContent() {
       redirectToExporterDashboard(reference || null);
     }
   }, [searchParams]);
+
+  // Only companies flagged as active (companyActive) may start a brand-new
+  // application. Payment returns (?status=success), resubmits (?resubmit=)
+  // and the payment tab (?tab=payment&id=) are existing-application flows
+  // and stay allowed.
+  useEffect(() => {
+    const isExistingApplicationFlow = Boolean(
+      searchParams.get('resubmit') ||
+      searchParams.get('tab') ||
+      searchParams.get('id') ||
+      searchParams.get('status') ||
+      searchParams.get('reference')
+    );
+    if (!isExistingApplicationFlow && !isCompanyActive()) {
+      router.replace('/exporter-dashboard');
+    }
+  }, [searchParams, router]);
 
   useEffect(() => {
     const resubmitApplicationId = searchParams.get('resubmit');

@@ -2,6 +2,7 @@
 
 import React, { Suspense, useState, useEffect } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
+import { isCompanyActive } from '@/utils/api';
 
 interface SidebarProps {
   role?: 'exporter' | 'admin' | 'vetting';
@@ -345,6 +346,7 @@ function SidebarInner({ role = 'exporter' }: SidebarProps) {
   }, [mounted, role]);
 
   const allCount = role === 'admin' ? applicationsCount : applications.length;
+  const canCreateApplication = role === 'exporter' && isCompanyActive();
   const pendingPaymentCount = applications.filter(app => (
     app.status !== 'ISSUED' &&
     app.status !== 'CERTIFICATE_ISSUED' &&
@@ -447,7 +449,11 @@ function SidebarInner({ role = 'exporter' }: SidebarProps) {
       <div className={`px-[16px] text-[15px] py-[10px] flex items-center gap-2 text-[13px] cursor-pointer border-l-3 transition-all ${pathname === dashboardPath ? 'bg-[#e8f0fe] text-[#1a4a8a] border-l-[#3a7bd5] font-semibold' : 'text-[#4a5a7a] border-transparent hover:bg-[#edf2ff] hover:text-[#2c4a7a]'}`} onClick={() => handleNavigation(dashboardPath)}>
         <span className=" w-[15px]  text-center">🏠</span> Dashboard
       </div>
-      <div className={`px-[16px] text-[14px] py-[10px] flex items-center gap-2 text-[13px] cursor-pointer border-l-3 transition-all ${pathname.startsWith(newApplicationPath) ? 'bg-[#e8f0fe] text-[#1a4a8a] border-l-[#3a7bd5] font-semibold' : 'text-[#4a5a7a] border-transparent hover:bg-[#edf2ff] hover:text-[#2c4a7a]'}`} onClick={() => handleNavigation(newApplicationPath)}>
+      <div
+        className={`px-[16px] text-[14px] py-[10px] flex items-center gap-2 text-[13px] border-l-3 transition-all ${canCreateApplication ? `cursor-pointer ${pathname.startsWith(newApplicationPath) ? 'bg-[#e8f0fe] text-[#1a4a8a] border-l-[#3a7bd5] font-semibold' : 'text-[#4a5a7a] border-transparent hover:bg-[#edf2ff] hover:text-[#2c4a7a]'}` : 'text-[#9aa9c2] border-transparent cursor-not-allowed'}`}
+        title={canCreateApplication ? undefined : 'Your company must be activated before creating applications'}
+        onClick={() => { if (canCreateApplication) handleNavigation(newApplicationPath); }}
+      >
         <span className=" w-[15px] text-center">➕</span> New Application
       </div>
       <div className="px-[16px] text-[12px] pb-1 py-[3px_16px_6px] font-medium text-[#8a9aba] uppercase tracking-[0.8px] mt-2">My Applications</div>

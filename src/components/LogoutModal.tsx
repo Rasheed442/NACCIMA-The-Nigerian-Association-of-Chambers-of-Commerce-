@@ -30,6 +30,7 @@ export default function LogoutModal({ isOpen, onClose, onConfirm }: LogoutModalP
         'companyId',
         'userData',
         'userRole',
+        'companyActive',
       ].forEach(key => localStorage.removeItem(key));
 
       window.location.replace('/login');
