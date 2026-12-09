@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 
-type AuthRole = 'exporter' | 'admin' | 'vetting';
+type AuthRole = 'exporter' | 'admin' | 'vetting' | 'naccima_admin';
 
 interface LoginScreenProps {
   onLoginAsRole: (role: AuthRole) => void;
@@ -81,6 +81,8 @@ export default function LoginScreen({ onLoginAsRole, onNavigateToRegister, onNav
         const apiRole = result.data.roles[0];
         if (apiRole === 'Platform Super Administrator') {
           userRole = 'admin';
+        } else if (apiRole === 'NACCIMA Administrator' || apiRole === 'NACCIMA_ADMIN') {
+          userRole = 'naccima_admin';
         } else if (apiRole === 'Certificate Officer') {
           userRole = 'vetting';
         } else if (apiRole === 'Company Administrator') {

@@ -321,13 +321,13 @@ const GOODS_PAGE_BOTTOM_MARGIN = 24
 
 // Default Goods Table columns, in the order requested. Widths are percentages
 // and must add up to what the printed form has; untick columns the form
-// doesn't print (e.g. HS Code / Nomenclature on forms without those columns).
+// doesn't print (e.g. HS Code / Gross Weight on forms without those columns).
 const DEFAULT_GOODS_COLUMNS: GoodsColumn[] = [
   { key: 'itemNo', code: 'ITEM_NO', label: 'Item No.', enabled: true, widthPct: 7, align: 'center' },
   { key: 'marksNo', code: 'MARKS_NO', label: 'Marks & Numbers', enabled: true, widthPct: 12, align: 'left' },
   { key: 'hsCode', code: 'HS_CODE', label: 'HS Code', enabled: true, widthPct: 12, align: 'left' },
   { key: 'description', code: 'DESCRIPTION', label: 'Description', enabled: true, widthPct: 24, align: 'left' },
-  { key: 'nomenclature', code: 'NOMENCLATURE', label: 'Nomenclature', enabled: true, widthPct: 17, align: 'left' },
+  { key: 'countryOfManufacturing', code: 'COUNTRY_OF_MANUFACTURING', label: 'Country of Manufacturing', enabled: true, widthPct: 17, align: 'left' },
   { key: 'grossWeight', code: 'GROSS_WEIGHT', label: 'Gross Weight', enabled: true, widthPct: 9, align: 'left' },
   { key: 'netWeight', code: 'NET_WEIGHT', label: 'Net Weight', enabled: true, widthPct: 9, align: 'left' },
   { key: 'fobValue', code: 'VALUE', label: 'FOB Value', enabled: true, widthPct: 10, align: 'left' },
@@ -351,6 +351,7 @@ const GOODS_COLUMN_FOR_FIELD: Record<string, string> = {
   descriptionOfGoods: 'description', DESCRIPTION_OF_GOODS: 'description',
   description: 'description', DESCRIPTION: 'description',
   nomenclature: 'nomenclature', NOMENCLATURE: 'nomenclature',
+  countryOfManufacturing: 'countryOfManufacturing', COUNTRY_OF_MANUFACTURING: 'countryOfManufacturing',
   grossWeight: 'grossWeight', GROSS_WEIGHT: 'grossWeight',
   netWeight: 'netWeight', NET_WEIGHT: 'netWeight',
   value: 'fobValue', VALUE: 'fobValue',
@@ -370,6 +371,8 @@ function sampleGoodsCell(key: string, n: number): string {
         : `Sample goods ${n}`;
     case 'nomenclature':
       return `Nomenclature ${n}`;
+    case 'countryOfManufacturing':
+      return 'Nigeria';
     case 'grossWeight':
       return '200.00';
     case 'netWeight':
@@ -1071,6 +1074,17 @@ const TemplateDesigner = forwardRef<TemplateDesignerRef, TemplateDesignerProps>(
             goodsColumns: el.goodsColumns.map((c) =>
               ['grossWeight', 'netWeight', 'fobValue'].includes(c.key) && c.align === 'right'
                 ? { ...c, align: 'left' as Align }
+                : c
+            ),
+          };
+        }
+        // One-time migration: rename nomenclature column to countryOfManufacturing.
+        if (el.kind === 'goods' && Array.isArray(el.goodsColumns) && el.goodsColumns.some((c) => c.key === 'nomenclature')) {
+          next = {
+            ...next,
+            goodsColumns: el.goodsColumns.map((c) =>
+              c.key === 'nomenclature' || c.code === 'NOMENCLATURE'
+                ? { ...c, key: 'countryOfManufacturing', code: 'COUNTRY_OF_MANUFACTURING', label: 'Country of Manufacturing' }
                 : c
             ),
           };

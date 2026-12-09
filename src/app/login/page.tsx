@@ -9,8 +9,8 @@ export const dynamic = 'force-dynamic';
 function LoginPageContent() {
   const router = useRouter();
 
-  const handleLoginAsRole = (role: 'admin' | 'exporter' | 'vetting') => {
-    if (role === 'admin') {
+  const handleLoginAsRole = (role: 'admin' | 'exporter' | 'vetting' | 'naccima_admin') => {
+    if (role === 'admin' || role === 'naccima_admin') {
       router.push('/admin');
     } else if (role === 'vetting') {
       router.push('/vetting-queue');

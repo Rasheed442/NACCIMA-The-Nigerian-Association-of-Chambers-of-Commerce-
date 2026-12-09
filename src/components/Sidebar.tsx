@@ -5,7 +5,7 @@ import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { isCompanyActive } from '@/utils/api';
 
 interface SidebarProps {
-  role?: 'exporter' | 'admin' | 'vetting';
+  role?: 'exporter' | 'admin' | 'vetting' | 'naccima_admin';
 }
 
 interface Application {
@@ -332,7 +332,7 @@ function SidebarInner({ role = 'exporter' }: SidebarProps) {
     if (!mounted) return;
 
     const fetchTimer = window.setTimeout(() => {
-      if (role === 'admin') {
+      if (role === 'admin' || role === 'naccima_admin') {
         void fetchAdminData();
       } else if (role === 'exporter') {
         void fetchApplications();
@@ -345,7 +345,7 @@ function SidebarInner({ role = 'exporter' }: SidebarProps) {
     return () => window.clearTimeout(fetchTimer);
   }, [mounted, role]);
 
-  const allCount = role === 'admin' ? applicationsCount : applications.length;
+  const allCount = role === 'admin' || role === 'naccima_admin' ? applicationsCount : applications.length;
   const canCreateApplication = role === 'exporter' && isCompanyActive();
   const pendingPaymentCount = applications.filter(app => (
     app.status !== 'ISSUED' &&
@@ -353,7 +353,7 @@ function SidebarInner({ role = 'exporter' }: SidebarProps) {
     app.status !== 'REJECTED'
   )).length;
   const underReviewCount = applications.filter(app => app.status === 'UNDER_REVIEW').length;
-  const issuedCount = role === 'admin' ? certificatesCount : issuedCertificatesCount;
+  const issuedCount = role === 'admin' || role === 'naccima_admin' ? certificatesCount : issuedCertificatesCount;
 
   if (!mounted) {
     return (
@@ -365,13 +365,13 @@ function SidebarInner({ role = 'exporter' }: SidebarProps) {
     );
   }
 
-  const sidebarBg = role === 'admin' ? 'bg-[#f6f4fb]' : 'bg-[#f8fafd]';
-  const borderColor = role === 'admin' ? 'border-[#e6e0f2]' : 'border-[#dde3ee]';
-  const dashboardPath = role === 'admin' ? '/admin' : '/exporter-dashboard';
-  const companyProfilePath = role === 'admin' ? '/admin/company-profiles' : '/exporter/company-profile';
-  const newApplicationPath = role === 'admin' ? '/admin/new-application' : '/new-application';
-  const myApplicationsPath = role === 'admin' ? '/admin/my-applications' : '/my-applications';
-  const issuedCertificatesPath = role === 'admin' ? '/admin/issued-certificates' : '/issued-certs';
+  const sidebarBg = role === 'admin' || role === 'naccima_admin' ? 'bg-[#f6f4fb]' : 'bg-[#f8fafd]';
+  const borderColor = role === 'admin' || role === 'naccima_admin' ? 'border-[#e6e0f2]' : 'border-[#dde3ee]';
+  const dashboardPath = role === 'admin' || role === 'naccima_admin' ? '/admin' : '/exporter-dashboard';
+  const companyProfilePath = role === 'admin' || role === 'naccima_admin' ? '/admin/company-profiles' : '/exporter/company-profile';
+  const newApplicationPath = role === 'admin' || role === 'naccima_admin' ? '/admin/new-application' : '/new-application';
+  const myApplicationsPath = role === 'admin' || role === 'naccima_admin' ? '/admin/my-applications' : '/my-applications';
+  const issuedCertificatesPath = role === 'admin' || role === 'naccima_admin' ? '/admin/issued-certificates' : '/issued-certs';
   const certificateTypesPath = '/admin/certificate-types';
   const feeManagementPath = '/admin/fee-management';
   const staffAccountsPath = '/admin/staff-accounts';
@@ -480,10 +480,24 @@ function SidebarInner({ role = 'exporter' }: SidebarProps) {
     </>
   );
 
+  const renderNaccimaAdminSidebar = () => (
+    <>
+      <div className={`px-[16px] text-[15px] py-[10px] flex items-center gap-2 text-[13px] cursor-pointer border-l-3 transition-all ${pathname === dashboardPath ? 'bg-[#e8f0fe] text-[#1a4a8a] border-l-[#3a7bd5] font-semibold' : 'text-[#4a5a7a] border-transparent hover:bg-[#edf2ff] hover:text-[#2c4a7a]'}`} onClick={() => handleNavigation(dashboardPath)}>
+        <span className=" w-[15px]  text-center">🏠</span> Dashboard
+      </div>
+      <div className={`px-[16px] text-[15px] py-[10px] flex items-center gap-2 text-[13px] cursor-pointer border-l-3 transition-all ${pathname === myApplicationsPath ? 'bg-[#e8f0fe] text-[#1a4a8a] border-l-[#3a7bd5] font-semibold' : 'text-[#4a5a7a] border-transparent hover:bg-[#edf2ff] hover:text-[#2c4a7a]'}`} onClick={() => handleNavigation(myApplicationsPath)}>
+        <span className="text-[13px] w-[15px] text-center">📄</span> All Applications {isLoading ? '' : <span className="ml-auto bg-[#d97706] text-white text-[9px] font-bold px-[5px] py-[1px] rounded-[8px]">{allCount}</span>}
+      </div>
+      <div className={`px-[16px] py-[10px] flex items-center gap-2 text-[13px] cursor-pointer border-l-3 transition-all ${pathname === issuedCertificatesPath ? 'bg-[#e8f0fe] text-[#1a4a8a] border-l-[#3a7bd5] font-semibold' : 'text-[#4a5a7a] border-transparent hover:bg-[#edf2ff] hover:text-[#2c4a7a]'}`} onClick={() => handleNavigation(issuedCertificatesPath)}>
+        <span className="text-[13px] w-[15px] text-center">🎖️</span> Issued Certificates {isLoading ? '' : <span className="ml-auto bg-[#059669] text-white text-[9px] font-bold px-[5px] py-[1px] rounded-[8px]">{issuedCount}</span>}
+      </div>
+    </>
+  );
+
   return (
     <nav className={`w-[250px] ${sidebarBg} border-r ${borderColor} flex-shrink-0 flex flex-col h-screen opacity-100 transition-opacity duration-200`}>
       <div className=" overflow-y-auto py-[18px]">
-        {role === 'admin' ? renderAdminSidebar() : role === 'vetting' ? renderVettingSidebar() : renderExporterSidebar()}
+        {role === 'admin' ? renderAdminSidebar() : role === 'naccima_admin' ? renderNaccimaAdminSidebar() : role === 'vetting' ? renderVettingSidebar() : renderExporterSidebar()}
       </div>
       <div className="px-[16px] py-[20px] my-[60px] flex items-center gap-2 text-[15px] text-[#e53e3e] cursor-pointer w-full transition-all hover:bg-[#fef2f2] hover:text-[#dc2626] border-t border-[#dc2626] flex-shrink-0" onClick={() => window.dispatchEvent(new CustomEvent('open-logout-modal'))}>
         <span className="text-[15px] w-3.75 text-center">🚪</span> Log Out
