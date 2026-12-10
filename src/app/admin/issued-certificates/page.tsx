@@ -62,7 +62,8 @@ export default function AdminIssuedCertificates() {
       const params = new URLSearchParams();
       params.append('page', currentPage.toString());
       params.append('size', pageSize.toString());
-      
+      params.append('sort', 'issuedAt,desc');
+
       if (searchQuery) params.append('search', searchQuery);
 
       const response = await apiFetch(`${baseUrl}/api/v1/admin/certificates?${params.toString()}`, {
@@ -75,7 +76,8 @@ export default function AdminIssuedCertificates() {
       const result = await response.json();
 
       if (response.ok && result.data) {
-        const certs = Array.isArray(result.data.content) ? result.data.content : [result.data.content];
+        const certs = (Array.isArray(result.data.content) ? result.data.content : [result.data.content])
+          .sort((a: Certificate, b: Certificate) => new Date(b.issuedAt).getTime() - new Date(a.issuedAt).getTime());
         setCertificates(certs);
         setTotalPages(result.data.totalPages || 0);
         setTotalCertificates(result.data.totalElements || 0);
