@@ -9,6 +9,7 @@ import LogoutModal from '@/components/LogoutModal';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import { ClipLoader } from 'react-spinners';
 import { apiFetch, getBaseUrl } from '@/utils/api';
+import { useUserRole } from '@/hooks/useUserRole';
 
 interface Application {
   approvalNumber: string;
@@ -49,6 +50,7 @@ const ACTION_MENU_WIDTH = 140;
 
 export default function AdminApplications() {
   const router = useRouter();
+  const { role } = useUserRole();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [applications, setApplications] = useState<Application[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -509,9 +511,9 @@ export default function AdminApplications() {
   return (
     <div className="h-screen flex flex-col">
       <div className="h-full flex flex-col bg-white overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.1)]">
-        <AppHeader role="admin" />
+        <AppHeader role={role} />
         <div className="flex-1 flex overflow-visible min-h-[560px]">
-          <Sidebar role="admin" />
+          <Sidebar role={role} />
           <div className="flex-1 px-[22px] py-[20px] overflow-x-hidden overflow-y-visible">
             <div className="mb-4">
               <div className="text-[20px] font-medium text-[#1a2236]">Applications Queue</div>

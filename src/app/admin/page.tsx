@@ -21,6 +21,7 @@ import { apiFetch, getBaseUrl, clearAuthData } from '@/utils/api';
 import { DayPicker } from 'react-day-picker';
 import { format } from 'date-fns';
 import { ChevronDown, Calendar, FileX2, FileSearch } from 'lucide-react';
+import { useUserRole } from '@/hooks/useUserRole';
 import 'react-day-picker/dist/style.css';
 
 const certificateData = [
@@ -103,6 +104,7 @@ interface DashboardData {
 
 export default function AdminPage() {
   const router = useRouter();
+  const { role } = useUserRole();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -204,9 +206,9 @@ export default function AdminPage() {
   return (
     <div className="h-screen flex flex-col">
       <div className="h-full flex flex-col bg-white overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.1)]">
-        <AppHeader role="admin" />
+        <AppHeader role={role} />
         <div className="flex-1 flex overflow-hidden min-h-[560px]">
-          <Sidebar role="admin" />
+          <Sidebar role={role} />
           <div className="flex-1 px-[28px] py-[22px] overflow-x-hidden overflow-auto bg-[#fbfbfe]">
             <div className="flex items-start justify-between mb-[18px]">
               <div>

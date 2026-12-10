@@ -9,6 +9,8 @@ import { ClipLoader } from 'react-spinners';
 import { ChevronDown, X } from 'lucide-react';
 import { apiFetch, getBaseUrl } from '@/utils/api';
 import { FiPlus } from "react-icons/fi";
+import { AdminPageWrapper } from '@/components/AdminPageWrapper';
+import { useUserRole } from '@/hooks/useUserRole';
 
 interface StaffAccount {
   userId: string;
@@ -34,6 +36,7 @@ interface StaffRole {
 
 export default function AdminStaffAccounts() {
   const router = useRouter();
+  const { role } = useUserRole();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [staffAccounts, setStaffAccounts] = useState<StaffAccount[]>([]);
   const [staffRoles, setStaffRoles] = useState<StaffRole[]>([]);
@@ -320,26 +323,29 @@ export default function AdminStaffAccounts() {
 
   if (isLoading) {
     return (
-      <div className="h-screen flex flex-col">
-        <div className="h-full flex flex-col bg-white overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.1)]">
-          <AppHeader role="admin" />
-          <div className="flex-1 flex overflow-hidden min-h-[560px]">
-            <Sidebar role="admin" />
+      <AdminPageWrapper requireFullAdmin>
+        <div className="h-screen flex flex-col">
+          <div className="h-full flex flex-col bg-white overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.1)]">
+            <AppHeader role={role} />
+            <div className="flex-1 flex overflow-hidden min-h-[560px]">
+              <Sidebar role={role} />
             <div className="flex-1 flex items-center justify-center">
               <ClipLoader size={40} color="#1a4a8a" />
             </div>
           </div>
         </div>
       </div>
+      </AdminPageWrapper>
     );
   }
 
   return (
+    <AdminPageWrapper requireFullAdmin>
     <div className="h-screen flex flex-col">
       <div className="h-full flex flex-col bg-white overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.1)]">
-        <AppHeader role="admin" />
+        <AppHeader role={role} />
         <div className="flex-1 flex overflow-hidden min-h-[560px]">
-          <Sidebar role="admin" />
+          <Sidebar role={role} />
           <div className="flex-1 px-[22px] py-[20px] overflow-x-hidden overflow-auto">
             <div className="flex items-center justify-between my-6">
               <div>
@@ -575,5 +581,6 @@ export default function AdminStaffAccounts() {
 
       <LogoutModal isOpen={showLogoutModal} onClose={() => setShowLogoutModal(false)} onConfirm={handleLogout} />
     </div>
+    </AdminPageWrapper>
   );
 }

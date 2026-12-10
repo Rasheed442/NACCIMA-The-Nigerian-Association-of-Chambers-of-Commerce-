@@ -7,6 +7,7 @@ import AppHeader from '@/components/AppHeader';
 import LogoutModal from '@/components/LogoutModal';
 import { ClipLoader } from 'react-spinners';
 import { apiFetch, getBaseUrl } from '@/utils/api';
+import { useUserRole } from '@/hooks/useUserRole';
 import { BadgeCheck, Building2, CalendarDays, Eye, FileText, MapPin, Search, Tag } from 'lucide-react';
 
 interface Certificate {
@@ -30,6 +31,7 @@ interface Certificate {
 
 export default function AdminIssuedCertificates() {
   const router = useRouter();
+  const { role } = useUserRole();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [certificates, setCertificates] = useState<Certificate[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -130,9 +132,9 @@ export default function AdminIssuedCertificates() {
   return (
     <div className="h-screen flex flex-col">
       <div className="h-full flex flex-col bg-white overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.1)]">
-        <AppHeader role="admin" />
+        <AppHeader role={role} />
         <div className="flex-1 flex overflow-hidden min-h-[560px]">
-          <Sidebar role="admin" />
+          <Sidebar role={role} />
           <div className="flex-1 px-[22px] py-[20px] overflow-x-hidden overflow-auto">
             <div className="mb-4">
               <div className="text-[20px] font-medium text-[#1a2236]">Issued Certificates</div>

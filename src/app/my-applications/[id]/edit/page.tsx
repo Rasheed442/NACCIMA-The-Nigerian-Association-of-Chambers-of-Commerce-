@@ -957,7 +957,7 @@ export default function EditResubmissionPage() {
 
     const checkoutUrl = getHostedPaymentUrl(paymentData);
     if (!checkoutUrl) {
-      setValidationError('The Payfonte checkout URL is unavailable. Please try again.');
+      setValidationError('The checkout URL is unavailable. Please try again.');
       return false;
     }
 
@@ -2246,59 +2246,65 @@ export default function EditResubmissionPage() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-[1fr_320px] gap-5">
-                  <div className="bg-white border border-[#dde3ee] rounded-[10px] p-5">
-                    <div className="flex items-center justify-between mb-5">
+                  <div className="bg-white border border-[#dde3ee] rounded-[12px] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.06)]">
+                    <div className="flex items-center justify-between mb-6">
                       <div>
-                        <div className="text-[14px] font-bold text-[#1a2236]">Checkout</div>
+                        <div className="text-[15px] font-bold text-[#1a2236]">Checkout</div>
+                        <div className="text-[11px] text-[#94a3b8] mt-0.5">You'll be redirected to our secure payment partner to complete this payment.</div>
                       </div>
-                      <div className="text-[10px] font-semibold text-[#065f46] bg-[#d1fae5] px-2 py-1 rounded-full">
-                        🔒 Secure
+                      <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-[#065f46] bg-[#d1fae5] border border-[#a7f3d0] px-2.5 py-1 rounded-full">
+                        <span>🔒</span> Secure checkout
                       </div>
                     </div>
 
-                    <div className="rounded-[8px] bg-[#f8fafd] border border-[#dde3ee] p-4 mb-5">
-                      <div className="text-[12px] font-bold text-[#1a2236] mb-1">Pay Securely with Payfonte</div>
-                      <div className="text-[10.5px] text-[#6a7a9a]">
-                        You will be redirected to the secure Payfonte checkout page to complete your payment.
-                      </div>
+                    <div className="rounded-[10px] border border-[#e2e8f0] bg-[#f8fafc] px-4 py-3 mb-5 flex items-center justify-between">
+                      <span className="text-[11px] font-medium text-[#6a7a9a] uppercase tracking-wide">Amount due</span>
+                      <span className="text-[18px] font-extrabold text-[#1a2236]">
+                        {formatCurrency(getPaymentDisplayAmount(paymentData), getPaymentCurrency(paymentData))}
+                      </span>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => openPayfonteCheckout(paymentData)}
                       disabled={isSaving}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[7px] border-none bg-[#1a4a8a] text-white text-[12px] font-bold hover:bg-[#153c70] disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-[8px] border-none bg-[#1a4a8a] text-white text-[13px] font-bold tracking-wide shadow-[0_4px_12px_rgba(26,74,138,0.25)] hover:bg-[#153c70] hover:shadow-[0_6px_16px_rgba(26,74,138,0.3)] active:scale-[0.99] transition-all disabled:opacity-60 disabled:cursor-not-allowed disabled:shadow-none"
                     >
-                      Pay Securely with Payfonte
+                      {isSaving ? 'Preparing checkout…' : 'Proceed to Payment'}
                       <FiArrowRight className="w-4 h-4" />
                     </button>
 
-                    <div className="text-center text-[10px] text-[#94a3b8] mt-3">
-                      Secured by Payfonte · Redirects to the full browser checkout
+                    <div className="flex items-center justify-center gap-1.5 text-center text-[10px] text-[#94a3b8] mt-4">
+                      <span>🔒</span>
+                      <span>Secured by NACCIMA · You will be redirected to the secure checkout page</span>
                     </div>
                   </div>
 
-                  <div className="h-fit bg-[#f8fafd] border border-[#dde3ee] rounded-[10px] p-5">
-                    <div className="text-[12px] font-bold text-[#1a2236] mb-4">Payment Summary</div>
-                    <div className="space-y-3 text-[11px]">
+                  <div className="h-fit bg-white border border-[#dde3ee] rounded-[12px] p-5 shadow-[0_1px_3px_rgba(15,23,42,0.06)]">
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="text-[13px] font-bold text-[#1a2236]">Payment Summary</div>
+                      <span className="text-[9px] font-semibold text-[#64748b] bg-[#f1f5f9] px-2 py-0.5 rounded-full uppercase tracking-wide">Review</span>
+                    </div>
+                    <div className="space-y-2.5 text-[11px]">
                       <div className="flex justify-between gap-4">
                         <span className="text-[#6a7a9a]">Application</span>
-                        <span className="font-semibold text-[#1a2236] text-right">{application.id}</span>
+                        <span className="font-semibold text-[#1a2236] text-right font-mono">{application.id}</span>
                       </div>
                       <div className="flex justify-between gap-4">
                         <span className="text-[#6a7a9a]">Certificate</span>
                         <span className="font-semibold text-[#1a2236] text-right">{application.certificateType || 'NACCIMA'}</span>
                       </div>
-                      <div className="border-t border-[#dde3ee] pt-3 flex justify-between gap-4">
+                      <div className="border-t border-dashed border-[#dde3ee] pt-3 mt-1 flex justify-between gap-4 items-baseline">
                         <span className="font-bold text-[#1a2236]">Total Payable</span>
-                        <span className="font-bold text-[#1a4a8a] text-[15px]">
+                        <span className="font-extrabold text-[#1a4a8a] text-[16px]">
                           {formatCurrency(getPaymentDisplayAmount(paymentData), getPaymentCurrency(paymentData))}
                         </span>
                       </div>
                     </div>
 
-                    <div className="mt-5 p-3 rounded-[7px] bg-[#ecfdf5] border border-[#a7f3d0] text-[10.5px] text-[#065f46]">
-                      Once payment is confirmed successfully, you will be redirected to your dashboard.
+                    <div className="mt-5 flex items-start gap-2 p-3 rounded-[8px] bg-[#ecfdf5] border border-[#a7f3d0] text-[10.5px] leading-relaxed text-[#065f46]">
+                      <span className="mt-px">ℹ️</span>
+                      <span>Once payment is confirmed successfully, you will be redirected to your dashboard.</span>
                     </div>
                   </div>
                 </div>

@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import Sidebar from '@/components/Sidebar';
 import AppHeader from '@/components/AppHeader';
 import LogoutModal from '@/components/LogoutModal';
+import { AdminPageWrapper } from '@/components/AdminPageWrapper';
+import { useUserRole } from '@/hooks/useUserRole';
 import { ClipLoader } from 'react-spinners';
 import { apiFetch, getBaseUrl } from '@/utils/api';
 import { FiPlus, FiMoreVertical, FiEdit, FiCheck, FiX } from "react-icons/fi";
@@ -35,6 +37,7 @@ interface CertificateType {
 
 export default function AdminCertificateTypes() {
   const router = useRouter();
+  const { role } = useUserRole();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [certificateTypes, setCertificateTypes] = useState<CertificateType[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -155,11 +158,12 @@ export default function AdminCertificateTypes() {
 
   if (isLoading) {
     return (
-      <div className="h-screen flex flex-col">
-        <div className="h-full flex flex-col bg-white overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.1)]">
-          <AppHeader role="admin" />
-          <div className="flex-1 flex overflow-hidden min-h-[560px]">
-            <Sidebar role="admin" />
+      <AdminPageWrapper requireFullAdmin>
+        <div className="h-screen flex flex-col">
+          <div className="h-full flex flex-col bg-white overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.1)]">
+            <AppHeader role={role} />
+            <div className="flex-1 flex overflow-hidden min-h-[560px]">
+              <Sidebar role={role} />
             <div className="flex-1 px-[22px] py-[20px] overflow-x-hidden overflow-auto">
               <div className="flex flex-col items-center justify-center py-12">
                 <ClipLoader size={40} color="#1a4a8a" />
@@ -169,15 +173,17 @@ export default function AdminCertificateTypes() {
           </div>
         </div>
       </div>
+      </AdminPageWrapper>
     );
   }
 
   return (
-    <div className="h-screen flex flex-col">
-      <div className="h-full flex flex-col bg-white overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.1)]">
-        <AppHeader role="admin" />
-        <div className="flex-1 flex overflow-hidden min-h-[560px]">
-          <Sidebar role="admin" />
+    <AdminPageWrapper requireFullAdmin>
+      <div className="h-screen flex flex-col">
+        <div className="h-full flex flex-col bg-white overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.1)]">
+          <AppHeader role={role} />
+          <div className="flex-1 flex overflow-hidden min-h-[560px]">
+            <Sidebar role={role} />
           <div className="flex-1 px-[22px] py-[20px] overflow-x-hidden overflow-auto">
             <div className="flex items-center justify-between my-6">
               <div>
@@ -283,5 +289,6 @@ export default function AdminCertificateTypes() {
 
       <LogoutModal isOpen={showLogoutModal} onClose={() => setShowLogoutModal(false)} onConfirm={handleLogout} />
     </div>
+    </AdminPageWrapper>
   );
 }

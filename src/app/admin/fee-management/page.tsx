@@ -8,6 +8,7 @@ import LogoutModal from '@/components/LogoutModal';
 import { ClipLoader } from 'react-spinners';
 import { ChevronDown, X } from 'lucide-react';
 import { apiFetch, getBaseUrl } from '@/utils/api';
+import { useUserRole } from "@/hooks/useUserRole";
 
 interface CertificateType {
   certificateTypeId: string;
@@ -23,6 +24,7 @@ interface CertificateType {
 
 export default function AdminFeeManagement() {
   const router = useRouter();
+  const { role } = useUserRole();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [certificateTypes, setCertificateTypes] = useState<CertificateType[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -195,9 +197,9 @@ export default function AdminFeeManagement() {
     return (
       <div className="h-screen flex flex-col">
         <div className="h-full flex flex-col bg-white overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.1)]">
-          <AppHeader role="admin" />
+          <AppHeader role={role} />
           <div className="flex-1 flex overflow-hidden min-h-[560px]">
-            <Sidebar role="admin" />
+            <Sidebar role={role} />
             <div className="flex-1 px-[22px] py-[20px] overflow-x-hidden overflow-auto">
               <div className="flex flex-col items-center justify-center py-12">
                 <ClipLoader size={40} color="#1a4a8a" />
@@ -213,9 +215,9 @@ export default function AdminFeeManagement() {
   return (
     <div className="h-screen flex flex-col">
       <div className="h-full flex flex-col bg-white overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.1)]">
-        <AppHeader role="admin" />
+        <AppHeader role={role} />
         <div className="flex-1 flex overflow-hidden min-h-[560px]">
-          <Sidebar role="admin" />
+          <Sidebar role={role} />
           <div className="flex-1 px-[22px] py-[20px] overflow-x-hidden overflow-auto">
             <div className="flex items-center justify-between mb-3">
               <div>

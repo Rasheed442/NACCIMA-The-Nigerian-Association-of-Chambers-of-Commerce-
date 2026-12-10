@@ -5,10 +5,12 @@ import { useRouter } from 'next/navigation';
 import Sidebar from '@/components/Sidebar';
 import AppHeader from '@/components/AppHeader';
 import LogoutModal from '@/components/LogoutModal';
+import { useUserRole } from '@/hooks/useUserRole';
 import { FiArrowRight } from 'react-icons/fi';
 
 export default function AdminNewApplication() {
   const router = useRouter();
+  const { role } = useUserRole();
   const [step, setStep] = useState(1);
   const [transportMode, setTransportMode] = useState('sea');
   const [selectedCert, setSelectedCert] = useState<number | null>(null);
@@ -28,9 +30,9 @@ export default function AdminNewApplication() {
   return (
     <div className="h-screen flex flex-col">
       <div className="h-full flex flex-col bg-white overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.1)]">
-        <AppHeader role="admin" />
+        <AppHeader role={role} />
         <div className="flex-1 flex overflow-hidden min-h-[560px]">
-          <Sidebar role="admin" />
+          <Sidebar role={role} />
           <div className="flex-1 px-[22px] py-[20px] overflow-x-hidden overflow-auto bg-[#fbfbfe]">
             {step === 1 && (
               <>

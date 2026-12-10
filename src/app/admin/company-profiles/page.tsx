@@ -9,6 +9,7 @@ import { ChevronDown, Search } from 'lucide-react';
 import { ClipLoader } from 'react-spinners';
 import { apiFetch, getBaseUrl } from '@/utils/api';
 import Dropdown from '@/components/Dropdown';
+import { useUserRole } from '@/hooks/useUserRole';
 
 interface Company {
   id: string;
@@ -22,6 +23,7 @@ interface Company {
 
 export default function AdminCompanyProfiles() {
   const router = useRouter();
+  const { role } = useUserRole();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [companies, setCompanies] = useState<Company[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -123,9 +125,9 @@ export default function AdminCompanyProfiles() {
   return (
     <div className="h-screen flex flex-col">
       <div className="h-full flex flex-col bg-white overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.1)]">
-        <AppHeader role="admin" />
+        <AppHeader role={role} />
         <div className="flex-1 flex overflow-hidden min-h-[560px]">
-          <Sidebar role="admin" />
+          <Sidebar role={role} />
           <div className="flex-1 px-[22px] py-[20px] overflow-x-hidden overflow-auto">
             <div className="mb-4">
               <div className="text-[20px] font-medium text-[#1a2236]">Company Profiles</div>

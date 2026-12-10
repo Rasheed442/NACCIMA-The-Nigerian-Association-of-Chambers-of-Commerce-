@@ -1981,7 +1981,7 @@ function NewApplicationContent() {
 
     const checkoutUrl = getHostedPaymentUrl(paymentData);
     if (!checkoutUrl) {
-      setValidationError('The Payfonte checkout URL is unavailable. Please try again.');
+      setValidationError('The  checkout URL is unavailable. Please try again.');
       return false;
     }
 
@@ -3069,13 +3069,13 @@ function NewApplicationContent() {
                             🔒 Secure
                           </div>
                         </div>
-
+{/* 
                         <div className="rounded-[8px] bg-[#f8fafd] border border-[#dde3ee] p-4 mb-5">
                           <div className="text-[12px] font-bold text-[#1a2236] mb-1">Pay Securely with Payfonte</div>
                           <div className="text-[10.5px] text-[#6a7a9a]">
                             You will be redirected to the secure Payfonte checkout page to complete your payment.
                           </div>
-                        </div>
+                        </div> */}
 
                         <button
                           type="button"
@@ -3083,12 +3083,12 @@ function NewApplicationContent() {
                           disabled={isSubmittingApplication}
                           className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-[7px] border-none bg-[#1a4a8a] text-white text-[12px] font-bold hover:bg-[#153c70] disabled:opacity-60 disabled:cursor-not-allowed"
                         >
-                          Pay Securely with Payfonte
+                          Pay
                           <FiArrowRight className="w-4 h-4" />
                         </button>
 
                         <div className="text-center text-[10px] text-[#94a3b8] mt-3">
-                          Secured by Payfonte · Redirects to the full browser checkout
+                          Secured by NACCIMA · Redirects to the full browser checkout
                         </div>
                       </div>
 
