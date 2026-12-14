@@ -7,7 +7,6 @@ import AppHeader from '@/components/AppHeader';
 import LogoutModal from '@/components/LogoutModal';
 import { AdminPageWrapper } from '@/components/AdminPageWrapper';
 import { useUserRole } from '@/hooks/useUserRole';
-import { ClipLoader } from 'react-spinners';
 import { apiFetch, getBaseUrl } from '@/utils/api';
 import { FiPlus, FiMoreVertical, FiEdit, FiCheck, FiX } from "react-icons/fi";
 
@@ -165,10 +164,7 @@ export default function AdminCertificateTypes() {
             <div className="flex-1 flex overflow-hidden min-h-[560px]">
               <Sidebar role={role} />
             <div className="flex-1 px-[22px] py-[20px] overflow-x-hidden overflow-auto">
-              <div className="flex flex-col items-center justify-center py-12">
-                <ClipLoader size={40} color="#1a4a8a" />
-                <div className="text-[#6a7a9a] mt-3">Loading certificate types...</div>
-              </div>
+              <CertificateTypesSkeleton />
             </div>
           </div>
         </div>
@@ -290,5 +286,48 @@ export default function AdminCertificateTypes() {
       <LogoutModal isOpen={showLogoutModal} onClose={() => setShowLogoutModal(false)} onConfirm={handleLogout} />
     </div>
     </AdminPageWrapper>
+  );
+}
+
+function SkeletonBlock({ className = '' }: { className?: string }) {
+  return <div className={`animate-pulse rounded-[6px] bg-[#e8edf5] ${className}`} />;
+}
+
+function CertificateTypesSkeleton() {
+  return (
+    <div>
+      <div className="flex items-center justify-between my-6">
+        <div className="flex flex-col gap-2">
+          <SkeletonBlock className="h-6 w-52" />
+          <SkeletonBlock className="h-4 w-80" />
+        </div>
+        <SkeletonBlock className="h-9 w-44 rounded-[4px]" />
+      </div>
+
+      <div className="bg-white border border-[#dde3ee] rounded shadow-[0_1px_4px_rgba(0,0,0,0.05)] overflow-hidden">
+        <table className="w-full min-w-[600px]">
+          <thead>
+            <tr className="bg-[#f8fafd] border-b border-[#dde3ee]">
+              {['Certificate', 'Code', 'Applications', 'Status', 'Actions'].map((label) => (
+                <th key={label} className="text-left px-4 py-3">
+                  <SkeletonBlock className="h-3 w-20" />
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: 6 }).map((_, rowIndex) => (
+              <tr key={rowIndex} className="border-b border-[#dde3ee] last:border-b-0">
+                <td className="px-4 py-3"><SkeletonBlock className="h-4 w-40" /></td>
+                <td className="px-4 py-3"><SkeletonBlock className="h-4 w-24" /></td>
+                <td className="px-4 py-3"><SkeletonBlock className="h-4 w-10" /></td>
+                <td className="px-4 py-3"><SkeletonBlock className="h-6 w-16 rounded-full" /></td>
+                <td className="px-4 py-3"><SkeletonBlock className="h-4 w-4 rounded-full" /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
   );
 }

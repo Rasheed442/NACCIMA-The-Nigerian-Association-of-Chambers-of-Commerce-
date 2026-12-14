@@ -5,7 +5,6 @@ import { useRouter, useParams } from 'next/navigation';
 import Sidebar from '@/components/Sidebar';
 import AppHeader from '@/components/AppHeader';
 import LogoutModal from '@/components/LogoutModal';
-import { ClipLoader } from 'react-spinners';
 import { apiFetch, getBaseUrl } from '@/utils/api';
 import { TemplateDesigner } from '../../components/template-designer';
 
@@ -109,10 +108,7 @@ export default function EditCertificateType() {
           <div className="flex-1 flex overflow-hidden min-h-[560px]">
             <Sidebar role="admin" />
             <div className="flex-1 px-[22px] py-[20px] overflow-x-hidden overflow-auto">
-              <div className="flex flex-col items-center justify-center py-12">
-                <ClipLoader size={40} color="#1a4a8a" />
-                <div className="text-[#6a7a9a] mt-3">Loading certificate type...</div>
-              </div>
+              <TemplateDesignerSkeleton />
             </div>
           </div>
         </div>
@@ -157,6 +153,49 @@ export default function EditCertificateType() {
       </div>
 
       <LogoutModal isOpen={showLogoutModal} onClose={() => setShowLogoutModal(false)} onConfirm={handleLogout} />
+    </div>
+  );
+}
+
+function SkeletonBlock({ className = '' }: { className?: string }) {
+  return <div className={`animate-pulse rounded-[6px] bg-[#e8edf5] ${className}`} />;
+}
+
+function TemplateDesignerSkeleton() {
+  return (
+    <div className="flex gap-4 h-full">
+      {/* Left palette */}
+      <div className="w-[210px] shrink-0 hidden lg:flex flex-col gap-2">
+        <SkeletonBlock className="h-9 w-full" />
+        {Array.from({ length: 10 }).map((_, i) => (
+          <SkeletonBlock key={i} className="h-9 w-full" />
+        ))}
+      </div>
+
+      {/* Canvas area */}
+      <div className="flex-1 flex flex-col gap-3 min-w-0">
+        <div className="flex items-center gap-2">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <SkeletonBlock key={i} className="h-8 w-16" />
+          ))}
+        </div>
+        <div className="flex-1 rounded-[12px] border border-[#dde3ee] bg-white p-6 overflow-hidden">
+          <div className="mx-auto max-w-[640px] flex flex-col gap-3">
+            <SkeletonBlock className="h-10 w-2/3 mx-auto" />
+            <SkeletonBlock className="h-5 w-1/3 mx-auto" />
+            <div className="mt-6 border border-[#dde3ee] rounded-[10px] p-4 flex flex-col gap-3">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <SkeletonBlock key={i} className="h-6 w-full" />
+              ))}
+            </div>
+            <div className="border border-[#dde3ee] rounded-[10px] p-4 flex flex-col gap-3">
+              {Array.from({ length: 3 }).map((_, i) => (
+                <SkeletonBlock key={i} className="h-6 w-full" />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

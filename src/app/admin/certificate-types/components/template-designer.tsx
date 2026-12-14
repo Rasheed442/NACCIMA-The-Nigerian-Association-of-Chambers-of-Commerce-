@@ -351,7 +351,6 @@ const GOODS_COLUMN_FOR_FIELD: Record<string, string> = {
   descriptionOfGoods: 'description', DESCRIPTION_OF_GOODS: 'description',
   description: 'description', DESCRIPTION: 'description',
   nomenclature: 'nomenclature', NOMENCLATURE: 'nomenclature',
-  countryOfManufacturing: 'countryOfManufacturing', COUNTRY_OF_MANUFACTURING: 'countryOfManufacturing',
   grossWeight: 'grossWeight', GROSS_WEIGHT: 'grossWeight',
   netWeight: 'netWeight', NET_WEIGHT: 'netWeight',
   value: 'fobValue', VALUE: 'fobValue',
@@ -1934,6 +1933,24 @@ if (cr) {
         label: category,
         items: fields.map(apiFieldToPaletteItem),
       }));
+
+      // Country of Manufacturing is a goods-table column and an application
+      // field, but the fields endpoint may not return it — keep it draggable.
+      const hasCountryField = groups.some((g) =>
+        g.items.some((i) => i.type === 'COUNTRY_OF_MANUFACTURING' || i.type === 'countryOfManufacturing')
+      );
+      if (!hasCountryField && enabledFields['COUNTRY_OF_MANUFACTURING'] !== false) {
+        const staticItem = FULL_PALETTE_GROUPS[0].items.find((i) => i.type === 'countryOfManufacturing');
+        if (staticItem) {
+          const item: PaletteItem = { ...staticItem, type: 'COUNTRY_OF_MANUFACTURING' };
+          const target = groups.find((g) => /application/i.test(g.label)) || groups[0];
+          if (target) {
+            target.items.push(item);
+          } else {
+            groups.push({ label: 'Application Fields', items: [item] });
+          }
+        }
+      }
 
       return groups
         .map((g) => {
